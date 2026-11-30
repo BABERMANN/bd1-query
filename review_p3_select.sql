@@ -95,7 +95,77 @@ SELECT sigla_disciplina, nome, creditos,
 FROM disciplina;
 
 
+--Liste a quantidade de professores que nasceram antes de 01/01/1980.
 
+SELECT COUNT(*)
+FROM professor
+WHERE data_nasc < '01-01-1980';
+
+
+-- Liste a quantidade de alunos de cada sexo.
+
+SELECT sexo, COUNT(*)
+FROM aluno
+GROUP BY sexo;
+
+--Liste o id da turma, a maior e a menor média de notas para cada
+--turma. Ordene os resultados por id de turma.
+
+SELECT id_turma, MAX(nota) AS maior_nota, MIN(nota) AS menor_nota
+FROM matricula
+ORDER BY id_turma
+GROUP BY id_turma;
+
+--Liste o ano de ingresso, o sexo, além da maior e da menor data de
+--nascimento dos alunos de cada sexo por ano de ingresso. Ordene os
+--resultados por ano de ingresso e, em seguida, por sexo.
+
+SELECT ano_ingresso, sexo, MAX(data_nasc) AS maior_data_nasc, MIN(data_nasc) AS menor_data_nasc
+FROM aluno
+GROUP BY ano_ingresso,sexo
+ORDER BY ano_ingresso,sexo;
+
+
+--Liste o id do departamento e a soma salarial dos professores dos
+--departamentos 1 ou 2. Ordene os resultados por ordem decrescente
+--de folha salarial de departamento.
+
+SELECT id_departamento, SUM(salario) as soma_salario
+FROM professor
+WHERE id_departamento IN (1,2)
+GROUP BY id_departamento
+ORDER BY soma_salario DESC;
+
+--Liste a média de frequência de cada turma considerando apenas as
+--turmas que possuem uma média de frequência maior ou igual a 80.0.
+--Ordene os resultados por média de frequência decrescentemente.
+
+SELECT id_turma,AVG(frequencia) AS media_frequencia
+FROM mstricula
+GROUP BY id_turma
+HAVING AVG(frequencia) > 80.0
+ORDER BY media_frequencia DESC;
+
+
+--Lista o id do curso e a quantidade de alunos em situação Cursando de
+--cada curso. Considere apenas os cursos com menos de 15 alunos.
+
+SELECT id_curso, COUNT(*) as qtd_cursando
+FROM aluno 
+WHERE situacao = 'Cursando'
+GROUP BY id_curso
+HAVING COUNT(*) < 15;
+
+--Liste o id do professor e a média de idade de seus dependentes.
+--Deixe na listagem apenas os professores cuja média de idade de seus
+--dependentes seja maior que 18. Ordene os resultados por média de
+--idade. 
+
+SELECT id_prof, AVG(idade_dependente) AS media_idade_dependente
+FROM dependentes
+GROUP BY id_prof
+HAVING AVG(idade_dependente) > 18
+ORDER BY media_idade_dependente ASC;
 
                                         
 
