@@ -64,6 +64,65 @@ INNER JOIN disciplina_prerequisito dp ON dp.id_disciplina = d.id
 INNER JOIN disciplina pr              ON dp.id_prerequisito = pr.id
 ORDER BY d.nome, pr.nome;
 
+--Liste a sigla e nome da disciplina Banco de Dados I, o RA, nome e situação
+--dos alunos que a cursaram, bem como o id da turma, ano e semestre em que
+--cursaram a disciplina, além de suas médias e frequências. Ordene os
+--resultados por média obtida, de forma decrescente.
+
+SELECT d.sigla AS sigla_disciplina, d.nome AS disciplina_nome,
+       a.ra AS ra_aluno, a.nome AS aluno_nome, a.situacao AS aluno situacao, m.media AS media_aluno, m.frequencia AS aluno_frequencia
+       t.id AS id_turma, t.ano AS turma_ano, t.semestre AS turma_semestre
+FROM disciplina d
+WHERE d.nome = 'Banco de Dados I'
+INNER JOIN turma t ON t.id_disciplina = d.id
+INNER JOIN matriculado m ON m.id_turma = t.id
+INNER JOIN aluno a ON m.id_aluno = a.id
+ORDER BY m.media DESC;
+
+--Para as disciplinas pertencentes ao curso Licenciatura em Matemática, liste a
+--sigla e o nome da disciplina, o nome do departamento a que pertence a
+--disciplina, o id, ano e semestre das turmas oferecidas, o nome do professor
+--que a ministrou, o RA e nome dos alunos que as cursaram, além da média e
+--frequência obtidas por eles. Deixe na listagem somente os alunos que
+--obtiveram média >= 6,0 e frequência >= 75,0. Ordene os resultados por
+--sigla da disciplina e, em seguida, por nome do aluno.
+
+SELECT d.sigla AS sigla_disciplina, d.nome AS nome_disciplina,
+       de.nome AS nome_departamento,
+       t.id AS turma_id, t.ano AS turma_ano, t.semestre AS turma_semestre,
+       p.nome AS nome_professor, 
+       a.ra AS alunos, a.nome AS nome_alunos,
+       m.media AS media_alunos, m.frequencia AS frequencia_aluno
+FROM disciplina d
+INNER JOIN departamento de ON d.id_departamento = de.id
+INNER JOIN turma t ON t.id_disciplina = d.id
+INNER JOIN professor p ON t.id_prof = p.id
+INNER JOIN matricula m ON m.id_turma = t.id
+INNER JOIN aluno a ON m.id_aluno = a.id
+INNER JOIN curso c ON a.id_curso = c.id
+WHERE m.media >= 6 
+  AND m.frequencia >= 75.0
+  AND c.nome = 'Licenciatura em Matemática'
+ORDER BY d.sigla, a.nome;
+
+--Liste o nome do curso e a quantidade de alunos de cada curso.       
+
+SELECT c.nome AS nome_curso, COUNT(a.id) AS quantidade_alunos
+FROM curso c
+LEFT JOIN alunos a ON = a.id_curso = c.id
+GROUP BY c.id, c.nome
+
+--Liste o nome do departamento e a soma salarial dos professores de cada
+--departamento. Deixe na listagem somente os departamentos cuja soma
+--salarial ultrapasse 28.600,00.
+
+SELECT d.nome AS nome_departamento, SUM(p.salario) AS soma_salario
+FROM departamento d
+INNER JOIN professor p ON p.id_departamento = d.id
+GROUP BY d.id, d.nome
+HAVING SUM(p.salario) > 28600,00
+
+
 
 
 
